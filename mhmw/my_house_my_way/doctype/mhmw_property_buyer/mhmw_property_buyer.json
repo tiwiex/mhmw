@@ -1,0 +1,182 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-11-20 20:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "full_name",
+  "email",
+  "phone",
+  "section_break_preferences",
+  "preferred_property_type",
+  "min_price",
+  "max_price",
+  "min_bedrooms",
+  "max_bedrooms",
+  "min_bathrooms",
+  "preferred_cities",
+  "preferred_counties",
+  "section_break_profile",
+  "profile_image",
+  "bio",
+  "section_break_activity",
+  "saved_properties",
+  "total_inquiries",
+  "last_search_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Full Name",
+   "fetch_from": "user.full_name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "fetch_from": "user.email",
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "section_break_preferences",
+   "fieldtype": "Section Break",
+   "label": "Search Preferences"
+  },
+  {
+   "fieldname": "preferred_property_type",
+   "fieldtype": "Select",
+   "label": "Preferred Property Type",
+   "options": "Residential\nCommercial\nLand\nCondo\nTownhouse\nMulti-Family\nAny"
+  },
+  {
+   "fieldname": "min_price",
+   "fieldtype": "Currency",
+   "label": "Minimum Price"
+  },
+  {
+   "fieldname": "max_price",
+   "fieldtype": "Currency",
+   "label": "Maximum Price"
+  },
+  {
+   "fieldname": "min_bedrooms",
+   "fieldtype": "Int",
+   "label": "Minimum Bedrooms"
+  },
+  {
+   "fieldname": "max_bedrooms",
+   "fieldtype": "Int",
+   "label": "Maximum Bedrooms"
+  },
+  {
+   "fieldname": "min_bathrooms",
+   "fieldtype": "Float",
+   "label": "Minimum Bathrooms",
+   "precision": "1,1"
+  },
+  {
+   "fieldname": "preferred_cities",
+   "fieldtype": "Small Text",
+   "label": "Preferred Cities",
+   "description": "Comma-separated list of cities"
+  },
+  {
+   "fieldname": "preferred_counties",
+   "fieldtype": "Small Text",
+   "label": "Preferred Counties",
+   "description": "Comma-separated list of counties"
+  },
+  {
+   "fieldname": "section_break_profile",
+   "fieldtype": "Section Break",
+   "label": "Profile"
+  },
+  {
+   "fieldname": "profile_image",
+   "fieldtype": "Attach Image",
+   "label": "Profile Image"
+  },
+  {
+   "fieldname": "bio",
+   "fieldtype": "Text Editor",
+   "label": "Bio"
+  },
+  {
+   "fieldname": "section_break_activity",
+   "fieldtype": "Section Break",
+   "label": "Activity"
+  },
+  {
+   "fieldname": "saved_properties",
+   "fieldtype": "Int",
+   "label": "Saved Properties",
+   "default": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_inquiries",
+   "fieldtype": "Int",
+   "label": "Total Inquiries",
+   "default": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_search_date",
+   "fieldtype": "Datetime",
+   "label": "Last Search Date",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2024-11-20 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "My House My Way",
+ "name": "MHMW Property Buyer",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "MHMW Property Buyer"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

@@ -1,0 +1,361 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2024-11-20 20:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+  "field_order": [
+  "naming_series",
+  "property_title",
+  "property_type",
+  "property_status",
+  "section_break_property_details",
+  "full_address",
+  "address_line_1",
+  "address_line_2",
+  "city",
+  "state",
+  "zip_code",
+  "county",
+  "country",
+  "latitude",
+  "longitude",
+  "section_break_property_specs",
+  "bedrooms",
+  "bathrooms",
+  "square_feet",
+  "lot_size",
+  "year_built",
+  "property_description",
+  "section_break_pricing",
+  "listing_price",
+  "price_currency",
+  "ai_valuation",
+  "valuation_confidence",
+  "section_break_media",
+  "property_images",
+  "section_break_owner_info",
+  "property_owner",
+  "owner_contact_email",
+  "owner_contact_phone",
+  "section_break_ai_features",
+  "risk_score",
+  "fraud_indicators",
+  "ai_recommendations",
+  "section_break_metadata",
+  "is_featured",
+  "is_active",
+  "listing_date",
+  "expiry_date",
+  "views_count",
+  "inquiries_count"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "PROP-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "property_title",
+   "fieldtype": "Data",
+   "label": "Property Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "property_type",
+   "fieldtype": "Select",
+   "label": "Property Type",
+   "options": "Residential\nCommercial\nLand\nCondo\nTownhouse\nMulti-Family",
+   "reqd": 1
+  },
+  {
+   "fieldname": "property_status",
+   "fieldtype": "Select",
+   "label": "Property Status",
+   "options": "Draft\nPending Approval\nActive\nSold\nRemoved\nExpired",
+   "default": "Draft"
+  },
+  {
+   "fieldname": "section_break_property_details",
+   "fieldtype": "Section Break",
+   "label": "Property Details"
+  },
+  {
+   "fieldname": "full_address",
+   "fieldtype": "Small Text",
+   "label": "Full Address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "address_line_1",
+   "fieldtype": "Data",
+   "label": "Address Line 1",
+   "reqd": 1
+  },
+  {
+   "fieldname": "address_line_2",
+   "fieldtype": "Data",
+   "label": "Address Line 2"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "reqd": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "label": "State",
+   "options": "Texas",
+   "default": "Texas",
+   "reqd": 1
+  },
+  {
+   "fieldname": "zip_code",
+   "fieldtype": "Data",
+   "label": "ZIP Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "county",
+   "fieldtype": "Data",
+   "label": "County"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Select",
+   "label": "Country",
+   "options": "United States",
+   "default": "United States"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "9,6"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "9,6"
+  },
+  {
+   "fieldname": "section_break_property_specs",
+   "fieldtype": "Section Break",
+   "label": "Property Specifications"
+  },
+  {
+   "fieldname": "bedrooms",
+   "fieldtype": "Int",
+   "label": "Bedrooms"
+  },
+  {
+   "fieldname": "bathrooms",
+   "fieldtype": "Float",
+   "label": "Bathrooms",
+   "precision": "1,1"
+  },
+  {
+   "fieldname": "square_feet",
+   "fieldtype": "Int",
+   "label": "Square Feet"
+  },
+  {
+   "fieldname": "lot_size",
+   "fieldtype": "Data",
+   "label": "Lot Size",
+   "description": "e.g., 0.5 acres, 10,000 sq ft"
+  },
+  {
+   "fieldname": "year_built",
+   "fieldtype": "Int",
+   "label": "Year Built"
+  },
+  {
+   "fieldname": "property_description",
+   "fieldtype": "Text Editor",
+   "label": "Property Description"
+  },
+  {
+   "fieldname": "section_break_pricing",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "fieldname": "listing_price",
+   "fieldtype": "Currency",
+   "label": "Listing Price",
+   "reqd": 1
+  },
+  {
+   "fieldname": "price_currency",
+   "fieldtype": "Select",
+   "label": "Currency",
+   "options": "USD",
+   "default": "USD"
+  },
+  {
+   "fieldname": "ai_valuation",
+   "fieldtype": "Currency",
+   "label": "AI Valuation",
+   "read_only": 1,
+   "description": "AI-powered property valuation"
+  },
+  {
+   "fieldname": "valuation_confidence",
+   "fieldtype": "Percent",
+   "label": "Valuation Confidence",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_media",
+   "fieldtype": "Section Break",
+   "label": "Media"
+  },
+  {
+   "fieldname": "property_images",
+   "fieldtype": "Table",
+   "label": "Property Images",
+   "options": "MHMW Property Image"
+  },
+  {
+   "fieldname": "section_break_owner_info",
+   "fieldtype": "Section Break",
+   "label": "Owner Information"
+  },
+  {
+   "fieldname": "property_owner",
+   "fieldtype": "Link",
+   "label": "Property Owner",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "owner_contact_email",
+   "fieldtype": "Data",
+   "label": "Owner Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "owner_contact_phone",
+   "fieldtype": "Data",
+   "label": "Owner Contact Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "section_break_ai_features",
+   "fieldtype": "Section Break",
+   "label": "AI Features"
+  },
+  {
+   "fieldname": "risk_score",
+   "fieldtype": "Int",
+   "label": "Risk Score",
+   "description": "0-100, lower is better",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fraud_indicators",
+   "fieldtype": "Small Text",
+   "label": "Fraud Indicators",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ai_recommendations",
+   "fieldtype": "Text Editor",
+   "label": "AI Recommendations",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_metadata",
+   "fieldtype": "Section Break",
+   "label": "Metadata"
+  },
+  {
+   "fieldname": "is_featured",
+   "fieldtype": "Check",
+   "label": "Is Featured"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active",
+   "default": 1
+  },
+  {
+   "fieldname": "listing_date",
+   "fieldtype": "Date",
+   "label": "Listing Date",
+   "default": "Today"
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date"
+  },
+  {
+   "fieldname": "views_count",
+   "fieldtype": "Int",
+   "label": "Views Count",
+   "default": 0,
+   "read_only": 1
+  },
+  {
+   "fieldname": "inquiries_count",
+   "fieldtype": "Int",
+   "label": "Inquiries Count",
+   "default": 0,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-11-20 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "My House My Way",
+ "name": "MHMW Property",
+ "naming_rule": "By \"Naming Series\"",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "MHMW Property Owner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "MHMW Property Buyer"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

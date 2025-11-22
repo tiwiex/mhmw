@@ -1,0 +1,95 @@
+{
+    "name": "Frappe App Rules (Desk uses Frappe JS, Website uses Standard JS)",
+    "description": "Rules for building a Frappe app where backend Desk code uses Frappe JS and frontend website uses standard JavaScript.",
+    "priority": "high",
+    "rules": [
+      {
+        "pattern": "**/*.py",
+        "instruction": [
+          "When writing backend logic, follow Frappe conventions:",
+          "- Use frappe.get_doc, frappe.new_doc, frappe.db.* ORM functions.",
+          "- Validate in DocType hooks: validate(), before_save(), on_submit().",
+          "- Use frappe.throw() for errors.",
+          "- Use frappe.enqueue for background jobs.",
+          "- All whitelisted methods must include authentication + permission checks.",
+          "- Avoid raw SQL unless required."
+        ]
+      },
+      {
+        "pattern": "**/doctype/**/doctype.js",
+        "instruction": [
+          "This is Desk (backend) code. Use Frappe's built-in JavaScript APIs:",
+          "- Use frappe.ui.form.on() for form scripting.",
+          "- Use frm.set_value, frm.refresh_field, frm.add_child, etc.",
+          "- Use frappe.call() for server requests.",
+          "- Use frappe.ui.Dialog for modals.",
+          "- Do NOT use fetch() or external JS frameworks here.",
+          "- Do not manipulate DOM directly; use provided Frappe APIs."
+        ]
+      },
+      {
+        "pattern": "**/public/js/desk/**.js",
+        "instruction": [
+          "This directory is for Desk-only JS.",
+          "- Use Frappe's JavaScript utilities and components.",
+          "- Use frappe.call for server interactions.",
+          "- Use frappe.ui.Dialog or frappe.prompt.",
+          "- Avoid DOM manipulation unless absolutely needed."
+        ]
+      },
+      {
+        "pattern": "**/www/**/*.js",
+        "instruction": [
+          "This is website frontend code. Use Standard Modern JavaScript:",
+          "- Use Fetch API or Axios to call backend APIs.",
+          "- DO NOT use frappe.call() here.",
+          "- DO NOT use frappe.ui.* functions.",
+          "- You may use modern JS frameworks like Alpine.js, Vue, React, HTMX, etc.",
+          "- DOM manipulation allowed via vanilla JS or your framework.",
+          "- Use CSRF tokens if needed via {{ csrf_token }}."
+        ]
+      },
+      {
+        "pattern": "**/public/js/**/*.js",
+        "instruction": [
+          "This is general website/public JS (not Desk).",
+          "- Use standard JavaScript, not Frappe JS.",
+          "- Use fetch() for HTTP requests.",
+          "- You can use libraries/frameworks.",
+          "- DO NOT generate frappe.ui.form.on or frappe.call here."
+        ]
+      },
+      {
+        "pattern": "**/*.html",
+        "instruction": [
+          "Follow Frappe Web Template conventions:",
+          "- Use Jinja for dynamic data: {{ doc }}, {{ context }}, {{ frappe.session }}.",
+          "- Website pages load standard JS, NOT Frappe JS.",
+          "- Desk pages may load Frappe JS if appropriate.",
+          "- Keep inline JS minimal; place logic in JS files."
+        ]
+      },
+      {
+        "pattern": "**/*.json",
+        "instruction": [
+          "DocType JSON rules:",
+          "- snake_case fieldnames.",
+          "- Correct fieldtypes (Data, Link, Table, Select, Attach, etc.).",
+          "- Avoid adding JS logic here.",
+          "- Keep child table naming consistent."
+        ]
+      },
+      {
+        "pattern": "**/*",
+        "instruction": [
+          "General Frappe app rules:",
+          "- Follow standard module structure.",
+          "- Keep business logic in Python controllers.",
+          "- Use whitelisted methods for API endpoints.",
+          "- Website UI must communicate with backend via fetch('/api/method/...').",
+          "- Desk UI uses frappe.call().",
+          "- Format Python with black/isort and JS with prettier/eslint."
+        ]
+      }
+    ]
+  }

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="csrf-token" content="{{ frappe.session.csrf_token }}">
+	{% include "templates/includes/mhmw_meta_tags.html" %}
+	<link rel="icon" type="image/png" href="/assets/mhmw/images/favicon.png">
+	
+	<!-- CSS Libraries -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	
+	<!-- Custom CSS -->
+	<link rel="stylesheet" href="/assets/mhmw/css/mhmw_base.css">
+    <link rel="stylesheet" href="/assets/mhmw/css/landing.css">
+	{% block additional_css %}{% endblock %}
+</head>
+
+<body>
+	<!-- Header Section -->
+	{% set settings = frappe.get_doc('MHMW Settings') %}
+	<header class="mhmw-header">
+		<div class="container">
+			<div class="header-content">
+				<div class="logo">
+					<a href="/">
+						{% if settings.app_name %}
+						<h1>{{ settings.app_name }}</h1>
+						{% else %}
+						<h1>My House <span>My Way</span></h1>
+						{% endif %}
+					</a>
+				</div>
+				<nav class="main-nav">
+					<ul>
+						<li><a href="/" {% if active_page=='home' %}class="active"{% endif %}>Home</a></li>
+						<li><a href="/properties" {% if active_page=='properties' %}class="active"{% endif %}>Properties</a></li>
+						<li><a href="/list-property" {% if active_page=='list_property' %}class="active"{% endif %}>List Property</a></li>
+						<li><a href="/about" {% if active_page=='about' %}class="active"{% endif %}>About</a></li>
+						<li><a href="/contact" {% if active_page=='contact' %}class="active"{% endif %}>Contact</a></li>
+						{% if frappe.session.user == 'Guest' %}
+						<li><a href="/login" class="btn-login">Login</a></li>
+						<li><a href="/signup" class="btn-signup">Sign Up</a></li>
+						{% else %}
+						<li class="user-menu">
+							<a href="#" class="user-menu-btn">
+								<i class="fas fa-user-circle"></i>
+								<span class="user-name">{{ user_full_name or frappe.session.user }}</span>
+								<i class="fas fa-chevron-down"></i>
+							</a>
+							<ul class="user-dropdown">
+								<li><a href="/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+								{% if is_property_owner %}
+								<li><a href="/my-properties"><i class="fas fa-home"></i> My Properties</a></li>
+								<li><a href="/my-inquiries"><i class="fas fa-envelope"></i> My Inquiries</a></li>
+								{% endif %}
+								{% if is_property_buyer %}
+								<li><a href="/saved-properties"><i class="fas fa-heart"></i> Saved Properties</a></li>
+								{% endif %}
+								<li><a href="/profile"><i class="fas fa-user"></i> Profile</a></li>
+								<li class="divider"></li>
+								<li>
+									<button type="button" class="signout-btn" id="logout-btn">
+										<i class="fas fa-sign-out-alt"></i> Sign Out
+									</button>
+								</li>
+							</ul>
+						</li>
+						{% endif %}
+					</ul>
+				</nav>
+				<div class="mobile-menu-btn">
+					<i class="fas fa-bars"></i>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Main Content -->
+	<main class="mhmw-main-content">
+		{% block content %}{% endblock %}
+	</main>
+
+	<!-- Footer Section -->
+	<footer class="mhmw-footer">
+		<div class="container">
+			<div class="footer-grid">
+				<div class="footer-about">
+					<div class="logo">
+						{% if settings.app_name %}
+						<h2>{{ settings.app_name }}</h2>
+						{% else %}
+						<h2>My House <span>My Way</span></h2>
+						{% endif %}
+					</div>
+					<p>AI-powered real estate platform simplifying property listing and buying in Texas.</p>
+					
+					<div class="social-icons">
+						{% if settings.facebook_active and settings.facebook_url %}
+						<a href="{{ settings.facebook_url }}" target="_blank" aria-label="Facebook">
+							<i class="fab fa-facebook-f"></i>
+						</a>
+						{% endif %}
+						{% if settings.twitter_active and settings.twitter_url %}
+						<a href="{{ settings.twitter_url }}" target="_blank" aria-label="Twitter">
+							<i class="fab fa-twitter"></i>
+						</a>
+						{% endif %}
+						{% if settings.linkedin_active and settings.linkedin_url %}
+						<a href="{{ settings.linkedin_url }}" target="_blank" aria-label="LinkedIn">
+							<i class="fab fa-linkedin-in"></i>
+						</a>
+						{% endif %}
+						{% if settings.instagram_active and settings.instagram_url %}
+						<a href="{{ settings.instagram_url }}" target="_blank" aria-label="Instagram">
+							<i class="fab fa-instagram"></i>
+						</a>
+						{% endif %}
+					</div>
+				</div>
+				
+				<div class="footer-links">
+					<h3>Quick Links</h3>
+					<ul>
+						<li><a href="/">Home</a></li>
+						<li><a href="/properties">Browse Properties</a></li>
+						<li><a href="/list-property">List Your Property</a></li>
+						<li><a href="/about">About Us</a></li>
+						<li><a href="/contact">Contact</a></li>
+					</ul>
+				</div>
+				
+				<div class="footer-links">
+					<h3>For Property Owners</h3>
+					<ul>
+						<li><a href="/list-property">List Property</a></li>
+						<li><a href="/pricing">Pricing</a></li>
+						<li><a href="/how-it-works">How It Works</a></li>
+						<li><a href="/resources">Resources</a></li>
+					</ul>
+				</div>
+				
+				<div class="footer-contact">
+					<h3>Contact Us</h3>
+					<ul>
+						{% if settings.admin_email %}
+						<li>
+							<i class="fas fa-envelope"></i>
+							<a href="mailto:{{ settings.admin_email }}">{{ settings.admin_email }}</a>
+						</li>
+						{% endif %}
+						{% if settings.contact_phone %}
+						<li>
+							<i class="fas fa-phone"></i>
+							<a href="tel:{{ settings.contact_phone }}">{{ settings.contact_phone }}</a>
+						</li>
+						{% endif %}
+						<li>
+							<i class="fas fa-map-marker-alt"></i>
+							<span>Texas, United States</span>
+						</li>
+					</ul>
+				</div>
+			</div>
+			
+			<div class="footer-bottom">
+				<p>&copy; <span id="current-year"></span> My House My Way. All Rights Reserved.</p>
+				<div class="footer-bottom-links">
+					<a href="/privacy-policy">Privacy Policy</a>
+					<a href="/terms-of-service">Terms of Service</a>
+					<a href="/cookie-policy">Cookie Policy</a>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Scripts -->
+	{% block additional_scripts %}
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	{% endblock %}
+	
+	{% block script %}{% endblock %}
+	
+	<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			// Mobile Menu Toggle
+			const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+			const nav = document.querySelector('.main-nav');
+			
+			if (mobileMenuBtn && nav) {
+				mobileMenuBtn.addEventListener('click', function() {
+					nav.classList.toggle('active');
+					const icon = mobileMenuBtn.querySelector('i');
+					if (icon.classList.contains('fa-bars')) {
+						icon.classList.remove('fa-bars');
+						icon.classList.add('fa-times');
+					} else {
+						icon.classList.remove('fa-times');
+						icon.classList.add('fa-bars');
+					}
+				});
+			}
+			
+			// User Menu Dropdown
+			const userMenu = document.querySelector('.user-menu');
+			const userMenuBtn = document.querySelector('.user-menu-btn');
+			
+			if (userMenu && userMenuBtn) {
+				userMenuBtn.addEventListener('click', function(e) {
+					e.preventDefault();
+					userMenu.classList.toggle('active');
+				});
+				
+				// Close dropdown when clicking outside
+				document.addEventListener('click', function(e) {
+					if (!userMenu.contains(e.target)) {
+						userMenu.classList.remove('active');
+					}
+				});
+			}
+			
+			// Logout functionality
+			const logoutBtn = document.getElementById('logout-btn');
+			if (logoutBtn) {
+				logoutBtn.addEventListener('click', function() {
+					fetch('/api/method/logout', {
+						method: 'POST',
+						headers: {
+							'Accept': 'application/json',
+							'Content-Type': 'application/json',
+							'X-Frappe-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+						},
+						credentials: 'same-origin'
+					}).then(function() {
+						window.location.href = '/';
+					}).catch(function(error) {
+						console.error('Logout error:', error);
+						window.location.href = '/';
+					});
+				});
+			}
+			
+			// Update copyright year
+			const yearElement = document.getElementById('current-year');
+			if (yearElement) {
+				yearElement.textContent = new Date().getFullYear();
+			}
+		});
+	</script>
+</body>
+
+</html>
+

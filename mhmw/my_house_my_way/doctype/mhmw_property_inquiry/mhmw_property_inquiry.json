@@ -1,0 +1,166 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2024-11-20 20:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "property",
+  "property_title",
+  "inquirer",
+  "inquirer_name",
+  "inquirer_email",
+  "inquirer_phone",
+  "inquiry_message",
+  "inquiry_status",
+  "section_break_response",
+  "owner_response",
+  "response_date",
+  "section_break_metadata",
+  "inquiry_date",
+  "is_read",
+  "source"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "INQ-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "label": "Property",
+   "options": "MHMW Property",
+   "reqd": 1
+  },
+  {
+   "fieldname": "property_title",
+   "fieldtype": "Data",
+   "label": "Property Title",
+   "fetch_from": "property.property_title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "inquirer",
+   "fieldtype": "Link",
+   "label": "Inquirer",
+   "options": "User"
+  },
+  {
+   "fieldname": "inquirer_name",
+   "fieldtype": "Data",
+   "label": "Inquirer Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "inquirer_email",
+   "fieldtype": "Data",
+   "label": "Inquirer Email",
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "inquirer_phone",
+   "fieldtype": "Data",
+   "label": "Inquirer Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "inquiry_message",
+   "fieldtype": "Text Editor",
+   "label": "Inquiry Message",
+   "reqd": 1
+  },
+  {
+   "fieldname": "inquiry_status",
+   "fieldtype": "Select",
+   "label": "Inquiry Status",
+   "options": "New\nRead\nResponded\nClosed",
+   "default": "New"
+  },
+  {
+   "fieldname": "section_break_response",
+   "fieldtype": "Section Break",
+   "label": "Owner Response"
+  },
+  {
+   "fieldname": "owner_response",
+   "fieldtype": "Text Editor",
+   "label": "Owner Response"
+  },
+  {
+   "fieldname": "response_date",
+   "fieldtype": "Datetime",
+   "label": "Response Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_metadata",
+   "fieldtype": "Section Break",
+   "label": "Metadata"
+  },
+  {
+   "fieldname": "inquiry_date",
+   "fieldtype": "Datetime",
+   "label": "Inquiry Date",
+   "default": "Now",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_read",
+   "fieldtype": "Check",
+   "label": "Is Read",
+   "default": 0
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Website\nEmail\nPhone\nOther",
+   "default": "Website"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2024-11-20 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "My House My Way",
+ "name": "MHMW Property Inquiry",
+ "naming_rule": "By \"Naming Series\"",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "MHMW Property Buyer"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "role": "MHMW Property Owner"
+  }
+ ],
+ "sort_field": "inquiry_date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
+

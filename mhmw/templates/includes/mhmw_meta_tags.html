@@ -1,0 +1,68 @@
+{% set settings = frappe.get_doc('MHMW Settings') %}
+
+{%- if meta_title -%}
+	<title>{{ meta_title | e }} - {{ settings.app_name or 'My House My Way' }}</title>
+{%- elif title -%}
+	<title>{{ title | e }} - {{ settings.app_name or 'My House My Way' }}</title>
+{%- else -%}
+	<title>{{ settings.app_name or 'My House My Way' }} - Find Your Dream Home in Texas</title>
+{%- endif -%}
+
+{%- if meta_description -%}
+	<meta name="description" content="{{ meta_description | e }}">
+{%- elif description -%}
+	<meta name="description" content="{{ description | e }}">
+{%- else -%}
+	<meta name="description" content="AI-powered real estate platform for property listings and buying in Texas. Smart search, fraud detection, and personalized property matching.">
+{%- endif -%}
+
+{%- if meta_keywords -%}
+	<meta name="keywords" content="{{ meta_keywords | e }}">
+{%- else -%}
+	<meta name="keywords" content="real estate, property listings, Texas, buy property, sell property, AI valuation, property search">
+{%- endif -%}
+
+<!-- Open Graph Tags -->
+{%- if og_title or meta_title or title -%}
+	<meta property="og:title" content="{{ (og_title or meta_title or title) | e }}">
+{%- endif -%}
+
+{%- if og_description or meta_description or description -%}
+	<meta property="og:description" content="{{ (og_description or meta_description or description) | e }}">
+{%- endif -%}
+
+{%- if og_image -%}
+	<meta property="og:image" content="{{ og_image | e }}">
+{%- endif -%}
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ frappe.utils.get_url(route or '/') | e }}">
+
+<!-- Twitter Card Tags -->
+<meta name="twitter:card" content="summary_large_image">
+{%- if og_title or meta_title or title -%}
+	<meta name="twitter:title" content="{{ (og_title or meta_title or title) | e }}">
+{%- endif -%}
+{%- if og_description or meta_description or description -%}
+	<meta name="twitter:description" content="{{ (og_description or meta_description or description) | e }}">
+{%- endif -%}
+{%- if og_image -%}
+	<meta name="twitter:image" content="{{ og_image | e }}">
+{%- endif -%}
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "RealEstateAgent",
+	"name": "{{ settings.app_name or 'My House My Way' }}",
+	"url": "{{ frappe.utils.get_url() | tojson }}",
+	"description": "AI-powered real estate platform for property listings and buying in Texas",
+	"address": {
+		"@type": "PostalAddress",
+		"addressRegion": "Texas",
+		"addressCountry": "US"
+	}
+}
+</script>
+

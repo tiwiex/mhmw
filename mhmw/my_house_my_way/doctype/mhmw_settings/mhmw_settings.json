@@ -1,0 +1,283 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2024-11-20 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "app_name",
+  "default_currency",
+  "default_state",
+  "ai_settings_tab",
+  "enable_ai_valuation",
+  "ai_valuation_api_key",
+  "ai_valuation_api_url",
+  "enable_fraud_detection",
+  "fraud_detection_api_key",
+  "fraud_detection_api_url",
+  "risk_score_threshold",
+  "listing_settings_tab",
+  "auto_approve_listings",
+  "listing_expiry_days",
+  "max_images_per_property",
+  "email_settings_tab",
+  "admin_email",
+  "notification_email",
+  "enable_email_notifications",
+  "integrations_tab",
+  "google_maps_api_key",
+  "enable_google_maps",
+  "social_media_tab",
+  "social_media_section",
+  "facebook_active",
+  "facebook_url",
+  "twitter_active",
+  "twitter_url",
+  "linkedin_active",
+  "linkedin_url",
+  "instagram_active",
+  "instagram_url",
+  "contact_tab",
+  "contact_phone",
+  "contact_address"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "app_name",
+   "fieldtype": "Data",
+   "label": "App Name",
+   "default": "My House My Way"
+  },
+  {
+   "fieldname": "default_currency",
+   "fieldtype": "Select",
+   "label": "Default Currency",
+   "options": "USD",
+   "default": "USD"
+  },
+  {
+   "fieldname": "default_state",
+   "fieldtype": "Select",
+   "label": "Default State",
+   "options": "Texas",
+   "default": "Texas"
+  },
+  {
+   "fieldname": "ai_settings_tab",
+   "fieldtype": "Tab Break",
+   "label": "AI Settings"
+  },
+  {
+   "fieldname": "enable_ai_valuation",
+   "fieldtype": "Check",
+   "label": "Enable AI Valuation",
+   "default": 0
+  },
+  {
+   "fieldname": "ai_valuation_api_key",
+   "fieldtype": "Password",
+   "label": "AI Valuation API Key"
+  },
+  {
+   "fieldname": "ai_valuation_api_url",
+   "fieldtype": "Data",
+   "label": "AI Valuation API URL"
+  },
+  {
+   "fieldname": "enable_fraud_detection",
+   "fieldtype": "Check",
+   "label": "Enable Fraud Detection",
+   "default": 0
+  },
+  {
+   "fieldname": "fraud_detection_api_key",
+   "fieldtype": "Password",
+   "label": "Fraud Detection API Key"
+  },
+  {
+   "fieldname": "fraud_detection_api_url",
+   "fieldtype": "Data",
+   "label": "Fraud Detection API URL"
+  },
+  {
+   "fieldname": "risk_score_threshold",
+   "fieldtype": "Int",
+   "label": "Risk Score Threshold",
+   "description": "Properties with risk score above this will be flagged",
+   "default": 70
+  },
+  {
+   "fieldname": "listing_settings_tab",
+   "fieldtype": "Tab Break",
+   "label": "Listing Settings"
+  },
+  {
+   "fieldname": "auto_approve_listings",
+   "fieldtype": "Check",
+   "label": "Auto Approve Listings",
+   "default": 0,
+   "description": "If enabled, listings will be automatically approved"
+  },
+  {
+   "fieldname": "listing_expiry_days",
+   "fieldtype": "Int",
+   "label": "Listing Expiry Days",
+   "default": 90,
+   "description": "Number of days before listing expires"
+  },
+  {
+   "fieldname": "max_images_per_property",
+   "fieldtype": "Int",
+   "label": "Max Images Per Property",
+   "default": 20
+  },
+  {
+   "fieldname": "email_settings_tab",
+   "fieldtype": "Tab Break",
+   "label": "Email Settings"
+  },
+  {
+   "fieldname": "admin_email",
+   "fieldtype": "Data",
+   "label": "Admin Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "notification_email",
+   "fieldtype": "Data",
+   "label": "Notification Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "enable_email_notifications",
+   "fieldtype": "Check",
+   "label": "Enable Email Notifications",
+   "default": 1
+  },
+  {
+   "fieldname": "integrations_tab",
+   "fieldtype": "Tab Break",
+   "label": "Integrations"
+  },
+  {
+   "fieldname": "google_maps_api_key",
+   "fieldtype": "Password",
+   "label": "Google Maps API Key"
+  },
+  {
+   "fieldname": "enable_google_maps",
+   "fieldtype": "Check",
+   "label": "Enable Google Maps",
+   "default": 0
+  },
+  {
+   "fieldname": "social_media_tab",
+   "fieldtype": "Tab Break",
+   "label": "Social Media"
+  },
+  {
+   "fieldname": "social_media_section",
+   "fieldtype": "Section Break",
+   "label": "Social Media Platforms"
+  },
+  {
+   "fieldname": "facebook_active",
+   "fieldtype": "Check",
+   "label": "Facebook Active",
+   "default": 1,
+   "description": "Show Facebook icon in footer"
+  },
+  {
+   "fieldname": "facebook_url",
+   "fieldtype": "Data",
+   "label": "Facebook URL",
+   "options": "URL",
+   "description": "Full URL to your Facebook page (e.g., https://www.facebook.com/yourpage)"
+  },
+  {
+   "fieldname": "twitter_active",
+   "fieldtype": "Check",
+   "label": "Twitter Active",
+   "default": 1,
+   "description": "Show Twitter icon in footer"
+  },
+  {
+   "fieldname": "twitter_url",
+   "fieldtype": "Data",
+   "label": "Twitter URL",
+   "options": "URL",
+   "description": "Full URL to your Twitter/X profile (e.g., https://twitter.com/yourhandle)"
+  },
+  {
+   "fieldname": "linkedin_active",
+   "fieldtype": "Check",
+   "label": "LinkedIn Active",
+   "default": 1,
+   "description": "Show LinkedIn icon in footer"
+  },
+  {
+   "fieldname": "linkedin_url",
+   "fieldtype": "Data",
+   "label": "LinkedIn URL",
+   "options": "URL",
+   "description": "Full URL to your LinkedIn page (e.g., https://www.linkedin.com/company/yourcompany)"
+  },
+  {
+   "fieldname": "instagram_active",
+   "fieldtype": "Check",
+   "label": "Instagram Active",
+   "default": 1,
+   "description": "Show Instagram icon in footer"
+  },
+  {
+   "fieldname": "instagram_url",
+   "fieldtype": "Data",
+   "label": "Instagram URL",
+   "options": "URL",
+   "description": "Full URL to your Instagram profile (e.g., https://www.instagram.com/yourhandle)"
+  },
+  {
+   "fieldname": "contact_tab",
+   "fieldtype": "Tab Break",
+   "label": "Contact"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "contact_address",
+   "fieldtype": "Small Text",
+   "label": "Contact Address"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_single": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2024-11-20 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "My House My Way",
+ "name": "MHMW Settings",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
+
